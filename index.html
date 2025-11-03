@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação: Frameworks de Front-End</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <main>
+
+        <section class="slide active">
+            <div class="slide-content">
+                <h1>Seminário: Frameworks Modernos de Front-End</h1>
+                <h3>React, Vue, Svelte e SolidJS: Tendências e Comparativos</h3>
+                <p style="text-align: center; margin-top: 20px;">
+                    Uma análise sobre as ferramentas que moldam a web moderna.
+                </p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-content">
+                <h2 id="contexto">1. Introdução: O Contexto e a Relevância</h2>
+                <h3>O "Problema": A Complexidade da UI</h3>
+                <p style="text-align: left;">
+                    Antigamente, sites eram documentos estáticos. Com o "Vanilla JS" (JavaScript puro), adicionamos interatividade. No entanto, aplicações como Facebook, Google Docs ou Trello se tornaram tão complexas que gerenciar o "estado" (quem está logado, o que está no carrinho, qual aba está ativa) e manter a UI sincronizada com esse estado virou um desafio enorme, levando a código "espaguete", bugs e lentidão.
+                </p>
+
+                <h3>A "Solução": Abstração e Estrutura</h3>
+                <p style="text-align: left;">
+                    Frameworks de front-end surgiram como uma solução estruturada. Eles fornecem um modelo organizado para construir UIs, gerenciando o estado de forma eficiente e atualizando a tela de forma declarativa. Sua relevância é tornar o desenvolvimento mais rápido, previsível, escalável e fácil de manter.
+                </p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-content">
+                <h2 id="fundamentos">2. Conceitos Básicos: Fundamentos Técnicos</h2>
+
+                <section class="comparador quadrado">
+                    <div class="celula celula-titulo">
+                        <h3>Framework vs. Biblioteca</h3>
+                    </div>
+                    <div class="celula celula-titulo">
+                        <h3>Arquitetura de Componentes</h3>
+                    </div>
+
+                    <div class="celula">
+                        <p><strong>Biblioteca (Library):</strong> Você está no controle. Você chama as funções da biblioteca (ex: jQuery) quando precisa. "Eu te chamo."</p>
+                        <p><strong>Framework:</strong> Ele está no controle (Inversão de Controle - IoC). Ele dita a arquitetura e *chama o seu código* quando necessário. "Não me ligue, eu te ligo."</p>
+                    </div>
+
+                    <div class="celula">
+                        <p>É o pilar central. Em vez de "páginas", construímos "blocos" independentes e reutilizáveis (ex: `<Botao>`, `<CardDeUsuario>`).</p>
+                        <p>Cada componente encapsula seu próprio HTML (estrutura), CSS (estilo) e JS (lógica), facilitando o reuso e a manutenção.</p>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-content">
+                <h2 id="fundamentos-2">2. Conceitos Básicos (Continuação)</h2>
+                
+                <section class="comparador quadrado" id="DeclarativaVsImperativa">
+                    <div class="celula celula-titulo">
+                        <h4>UI Imperativa (O Antigo)</h4>
+                    </div>
+                    <div class="celula celula-titulo">
+                        <h4>UI Declarativa (O Moderno)</h4>
+                    </div>
+                    <div class="celula">
+                        <p>Você dá o "passo a passo" de como atualizar a tela. É como dar instruções de GPS curva a curva.</p>
+                        <pre><code><span class="comment">// Ex: Vanilla JS</span>
+<span class="variable">document</span>.getElementById(<span class="string">'msg'</span>).<span class="variable">innerHTML</span> = <span class="string">'Olá'</span>;
+<span class="variable">document</span>.getElementById(<span class="string">'msg'</span>).<span class="variable">style</span>.<span class="variable">color</span> = <span class="string">'red'</span>;</code></pre>
+                    </div>
+                    <div class="celula">
+                        <p>Você *descreve* o estado final da UI, e o framework "descobre" como chegar lá. É como dizer o destino final.</p>
+                        <pre><code><span class="comment">// Ex: React (JSX)</span>
+&lt;<span class="tag">h1</span> <span class="attr">style</span>=&#123;&#123; <span class="attr">color</span>: <span class="string">'red'</span> &#125;&#125;&gt;
+  Olá
+&lt;/<span class="tag">h1</span>&gt;</code></pre>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-content">
+                <h2 id="fundamentos-3">2. Conceitos Básicos (Continuação)</h2>
+                
+                <section class="comparador quadrado" id="DOMvsVDOM">
+                    <div class="celula celula-titulo">
+                        <h4>DOM (Document Object Model)</h4>
+                    </div>
+                    <div class="celula celula-titulo">
+                        <h4>Virtual DOM (VDOM)</h4>
+                    </div>
+                    <div class="celula">
+                        <p>É a API do navegador que representa sua página como uma árvore de objetos. Manipular o DOM diretamente é "caro" (lento), pois cada mudança pode forçar o navegador a recalcular o layout e "repintar" a tela (reflow/repaint).</p>
+                    </div>
+                    <div class="celula">
+                        <p>Usado por React e Vue. É uma cópia leve do DOM em memória (um objeto JavaScript). Quando o estado muda, o framework cria um *novo* VDOM, o compara com o VDOM antigo (processo de "diffing" ou "reconciliation") e, então, aplica *apenas as mudanças mínimas necessárias* ao DOM real. Isso evita manipulações desnecessárias e otimiza a performance.</p>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-content">
+                <h2 id="arquitetura">3. Funcionamento e Arquitetura</h2>
+                <section class="tabela comparador">
+                    <div class="celula celula-titulo"><h4>React</h4></div>
+                    <div class="celula celula-titulo"><h4>Vue</h4></div>
+                    <div class="celula celula-titulo"><h4>Svelte</h4></div>
+                    <div class="celula celula-titulo"><h4>SolidJS</h4></div>
+
+                    <div class="celula">
+                        <p>Usa <strong>VDOM</strong> e <strong>JSX</strong>. A reatividade é "de cima para baixo": quando o estado de um componente muda, ele e seus filhos são re-renderizados (virtualmente), e o "diff" é aplicado ao DOM.</p>
+                    </div>
+                    <div class="celula">
+                        <p>Usa <strong>VDOM</strong>. "Progressivo", com Single-File Components (.vue) que separam lógica, template (HTML) e estilo. Usa um sistema de reatividade baseado em "Proxies" que rastreia dependências.</p>
+                    </div>
+                    <div class="celula">
+                        <p>É um <strong>Compilador</strong>. Não usa VDOM. O código Svelte é compilado em JavaScript otimizado que manipula o DOM diretamente. A reatividade é "cirúrgica" e baseada em simples atribuições de variáveis.</p>
+                    </div>
+                    <div class="celula">
+                        <p><strong>Não usa VDOM</strong>. Usa JSX (como React), mas com reatividade "fina" (fine-grained) baseada em "Sinais" (Signals). Componentes rodam <strong>uma só vez</strong>; apenas o que depende do "sinal" é atualizado.</p>
+                    </div>
+                </section>
+            </div>
+        </section>
+        
+        <section class="slide">
+             <div class="slide-content">
+                <h2 id="exemplosReais">4. Aplicações Práticas e Exemplos Reais</h2>
+                <section class="tabela comparador">
+                    <div class="celula celula-titulo"><h4>React</h4></div>
+                    <div class="celula celula-titulo"><h4>Vue</h4></div>
+                    <div class="celula celula-titulo"><h4>Svelte</h4></div>
+                    <div class="celula celula-titulo"><h4>SolidJS</h4></div>
+
+                    <div class="celula">
+                        <ul>
+                            <li>Facebook</li>
+                            <li>Instagram</li>
+                            <li>Netflix</li>
+                            <li>(Padrão de mercado para muitas startups)</li>
+                        </ul>
+                    </div>
+                    <div class="celula">
+                        <ul>
+                            <li>Alibaba</li>
+                            <li>GitLab</li>
+                            <li>Xiaomi</li>
+                            <li>(Muito popular na Ásia e em empresas que buscam flexibilidade)</li>
+                        </ul>
+                    </div>
+                    <div class="celula">
+                        <ul>
+                            <li>New York Times (visualizações)</li>
+                            <li>Apple (parte do app de Música)</li>
+                            <li>IKEA</li>
+                            <li>(Crescendo em popularidade para dashboards e apps de performance)</li>
+                        </ul>
+                    </div>
+                    <div class="celula">
+                        <ul>
+                            <li>(O mais novo da lista)</li>
+                            <li>Usado internamente em startups e projetos que exigem performance extrema.</li>
+                            <li>Foco em dashboards e UIs real-time.</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-content">
+                <h2 id="analiseCritica">5. Vantagens e Limitações (Análise Crítica)</h2>
+                <section class="grade comparador">
+                    <div class="celula celula-titulo"></div>
+                    <div class="celula celula-titulo"><h4>React</h4></div>
+                    <div class="celula celula-titulo"><h4>Vue</h4></div>
+                    <div class="celula celula-titulo"><h4>Svelte</h4></div>
+                    <div class="celula celula-titulo"><h4>SolidJS</h4></div>
+
+                    <div class="celula celula-titulo"><strong>Performance</strong></div>
+                    <div class="celula">Boa (com VDOM). Otimizações podem ser manuais (ex: `useMemo`).</div>
+                    <div class="celula">Ótima. VDOM rápido e otimizado.</div>
+                    <div class="celula">Excepcional. Sem VDOM, código compilado e cirúrgico.</div>
+                    <div class="celula">Líder. Reatividade fina. Mais rápido que Svelte nos benchmarks.</div>
+
+                    <div class="celula celula-titulo"><strong>Curva de Aprendizado</strong></div>
+                    <div class="celula">Moderada. JSX e gerenciamento de estado (Hooks) exigem estudo.</div>
+                    <div class="celula">Baixa. API intuitiva, documentação excelente, parece "HTML com superpoderes".</div>
+                    <div class="celula">Baixa. É o mais próximo de "apenas HTML, CSS e JS".</div>
+                    <div class="celula">Moderada/Alta. O modelo de "Sinais" é diferente e requer uma mudança de paradigma.</div>
+
+                    <div class="celula celula-titulo"><strong>Ecossistema</strong></div>
+                    <div class="celula">Gigantesco. Rei do mercado. Mais vagas e bibliotecas.</div>
+                    <div class="celula">Enorme e maduro. Muitas bibliotecas oficiais e da comunidade.</div>
+                    <div class="celula">Crescendo rápido. Ecossistema menor, mas SvelteKit (seu meta-framework) é robusto.</div>
+                    <div class="celula">Pequeno. É o mais novo, o ecossistema está sendo construído agora.</div>
+
+                    <div class="celula celula-titulo"><strong>Tamanho (Bundle)</strong></div>
+                    <div class="celula">Médio. Requer o "runtime" do React + React-DOM.</div>
+                    <div class="celula">Pequeno. O "runtime" do Vue é leve.</div>
+                    <div class="celula">Minúsculo. Quase zero, pois é um compilador. Envia só o código necessário.</div>
+                    <div class="celula">Minúsculo. "Runtime" muito pequeno.</div>
+                </section>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-content">
+                <h2 id="demo">6. Demonstração Prática (Ex: Um Contador)</h2>
+                <section class="tabela comparador">
+                    <div class="celula">
+                        <h4>React</h4>
+                        <pre><code><span class="keyword">import</span> { <span class="variable">useState</span> } <span class="keyword">from</span> <span class="string">'react'</span>;
+
+<span class="keyword">function</span> <span class="function">Contador</span>() {
+  <span class="keyword">const</span> [<span class="variable">count</span>, <span class="variable">setCount</span>] = <span class="function">useState</span>(0);
+
+  <span class="keyword">return</span> (
+    &lt;<span class="tag">button</span> <span class="attr">onClick</span>=&#123;() => <span class="function">setCount</span>(<span class="variable">count</span> + 1)&#125;&gt;
+      Clicks: {<span class="variable">count</span>}
+    &lt;/<span class="tag">button</span>&gt;
+  );
+}</code></pre>
+                    </div>
+                    <div class="celula">
+                        <h4>Vue (SFC)</h4>
+                        <pre><code>&lt;<span class="tag">script</span> <span class="attr">setup</span>&gt;
+<span class="keyword">import</span> { <span class="variable">ref</span> } <span class="keyword">from</span> <span class="string">'vue'</span>
+
+<span class="keyword">const</span> <span class="variable">count</span> = <span class="function">ref</span>(0)
+&lt;/<span class="tag">script</span>&gt;
+
+&lt;<span class="tag">template</span>&gt;
+  &lt;<span class="tag">button</span> @<span class="attr">click</span>="<span class="variable">count</span>++"&gt;
+    Clicks: {{ <span class="variable">count</span> }}
+  &lt;/<span class="tag">button</span>&gt;
+&lt;/<span class="tag">template</span>&gt;</code></pre>
+                    </div>
+                    <div class="celula">
+                        <h4>Svelte</h4>
+                        <pre><code>&lt;<span class="tag">script</span>&gt;
+  <span class="keyword">let</span> <span class="variable">count</span> = 0;
+
+  <span class="keyword">function</span> <span class="function">handleClick</span>() {
+    <span class="variable">count</span> += 1; <span class="comment">// Mágica reativa!</span>
+  }
+&lt;/<span class="tag">script</span>&gt;
+
+&lt;<span class="tag">button</span> <span class="attr">on:click</span>=&#123;<span class="variable">handleClick</span>&#125;&gt;
+  Clicks: {<span class="variable">count</span>}
+&lt;/<span class="tag">button</span>&gt;</code></pre>
+                    </div>
+                    <div class="celula">
+                        <h4>SolidJS</h4>
+                        <pre><code><span class="keyword">import</span> { <span class="variable">createSignal</span> } <span class="keyword">from</span> <span class="string">'solid-js'</span>;
+
+<span class="keyword">function</span> <span class="function">Contador</span>() {
+  <span class="keyword">const</span> [<span class="variable">count</span>, <span class="variable">setCount</span>] = <span class="function">createSignal</span>(0);
+
+  <span class="keyword">return</span> (
+    &lt;<span class="tag">button</span> <span class="attr">onClick</span>=&#123;() => <span class="function">setCount</span>(<span class="variable">count</span>() + 1)&#125;&gt;
+      Clicks: {<span class="variable">count</span>()}
+    &lt;/<span class="tag">button</span>&gt;
+  );
+}</code></pre>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-content">
+                <h2 id="conclusao">7. Conclusão e Tendências Futuras</h2>
+                <h3>Resumo da Análise: Qual é o melhor?</h3>
+                <p>
+                    Não existe "o melhor", existe o mais adequado para o seu problema da vez:
+                </p>
+                <ul style="text-align: left;">
+                    <li><strong>React:</strong> A escolha "padrão" para o mercado. Vantagem em vagas e ecossistema.</li>
+                    <li><strong>Vue:</strong> O mais flexível e amigável para iniciantes, ótimo para integração progressiva.</li>
+                    <li><strong>Svelte:</strong> A melhor "experiência de desenvolvedor" (DX) e performance para projetos onde o "bundle size" é crítico.</li>
+                    <li><strong>SolidJS:</strong> O rei da performance pura, ideal para UIs de alta frequência de atualização (dashboards, gráficos).</li>
+                </ul>
+
+                <h3>Tendências Futuras</h3>
+                <p>
+                    A grande tendência é o <strong>desafio ao VDOM</strong>. Svelte e Solid provam que a performance máxima está na compilação e na reatividade fina. Isso está forçando os frameworks maiores a evoluir, como o React, que está trabalhando em seu próprio compilador ("React Forget") para automatizar otimizações e se aproximar dessa performance "compilada".
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="slide-nav">
+        <button id="prevBtn" disabled>Anterior</button>
+        <button id="nextBtn">Próximo</button>
+    </div>
+
+    <script src="./engine.js"></script>
+
+</body>
+</html>

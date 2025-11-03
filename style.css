@@ -1,0 +1,184 @@
+* {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom right, blueviolet, darkviolet, darkslateblue, blueviolet, darkviolet, darkslateblue);
+    color: aliceblue;
+    overflow: hidden;
+}
+
+main {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    font-size: larger;
+}
+
+.slide {
+    display: none; /* inactive */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    padding: 2rem 4rem;
+    text-align: center;
+    overflow-y: auto; /* Permite scroll DENTRO do slide, se o conteúdo for longo */
+}
+
+.slide.active { display: flex; }
+
+.slide-content {
+    max-width: 1200px;
+    width: 100%;
+}
+
+.slide-nav {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    z-index: 100;
+}
+
+.slide-nav button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    background-color: blue;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.slide-nav button:hover { background-color: red; }
+
+.slide-nav button:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;/* --- that little stop red sign --- */
+}
+
+
+
+h1 { font-size: 2.5rem; }
+
+h2 { 
+    font-size: 2rem; 
+    border-bottom: 3px solid aliceblue;
+    padding-bottom: 10px;
+
+}
+
+h3 { font-size: 1.5rem; }
+
+h4{
+    font-size: 1.2rem;
+    margin-bottom: 0; 
+}
+
+p, li{
+    font-size: 1.1rem;
+    text-align: left;
+    margin: 10px;
+}
+
+ul { margin-top: 10px; }
+
+
+
+.comparador {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+    margin-top: 20px;
+    width: 100%;
+    overflow: hidden;
+    color: #333;
+}
+
+.quadrado {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(300px, 1fr)); /* Responsivo */
+    gap: 0;
+}
+
+/* Célula para grades */
+.celula {
+    padding: clamp(10px, 1rem, 30px);
+    text-align: left;
+}
+
+.celula:not(:last-child) {
+        border-right: 1px solid #eee;
+}
+
+.celula-titulo {
+    background-color: #f9f9f9;
+    border-bottom: 2px solid #ddd;
+    text-align: center;
+}
+
+.quadrado .celula {
+        border-bottom: 1px solid #eee;
+}
+.quadrado .celula:nth-child(1), .quadrado .celula:nth-child(2) {
+    border-bottom: 2px solid #ddd; /* Linha de título */
+}
+
+.tabela {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(250px, 1fr)); /* Responsivo */
+    gap: 0;
+}
+
+.grade {
+    display: grid;
+    /* 5 colunas: Tópico + React + Vue + Svelte + Solid */
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+}
+
+.grade .celula {
+    border-bottom: 1px solid #eee;
+    border-right: 1px solid #eee;
+}
+
+.grade .celula:last-child{ border-right: none; }
+
+.grade .celula-titulo { border-bottom: 2px solid #ddd; }
+
+/* --- Estilo para Demo de Código (Não precisa mudar) --- */
+pre {
+    background: #2d2d2d;
+    color: #f8f8f2;
+    padding: 15px;
+    border-radius: 5px;
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    overflow-x: auto;
+}
+
+code .comment { color: #75715e; }
+
+code .keyword { color: #f92672; }
+
+code .tag { color: #f92672; }
+
+code .attr { color: #a6e22e; }
+
+code .string { color: #e6db74; }
+
+code .variable { color: #66d9ef; }
+
+code .function { color: #a6e22e; }
